@@ -1,3 +1,4 @@
+require 'pry-byebug'
 class IeducarApiConfiguration < ActiveRecord::Base
   acts_as_copy_target
 
@@ -17,8 +18,8 @@ class IeducarApiConfiguration < ActiveRecord::Base
   def self.current
     first.presence || new
   end
-
   def start_synchronization(user = nil, entity_id = nil, full_synchronization = false, current_years = true)
+    binding.pry 
     transaction do
       synchronization = IeducarApiSynchronization.started.first
 

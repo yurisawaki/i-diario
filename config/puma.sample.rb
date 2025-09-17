@@ -1,7 +1,7 @@
 #!/usr/bin/env puma
 
 # Min and Max threads per worker
-threads 1, 1
+threads 1, 5
 
 preload_app!
 

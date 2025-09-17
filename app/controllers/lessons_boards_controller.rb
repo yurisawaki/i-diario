@@ -117,7 +117,8 @@ class LessonsBoardsController < ApplicationController
   end
 
   def unities_id
-    unities.map(&:id)
+    Rails.logger.debug("Unities: #{unities.inspect}")
+    unities.compact.map(&:id)
   end
 
   def lesson_grades
