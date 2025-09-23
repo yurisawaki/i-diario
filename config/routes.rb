@@ -16,6 +16,12 @@ Rails.application.routes.draw do
     namespace :api do
       namespace :v2 do
         resources :exam_rules, only: [:index]
+        resources :quadro_aulas, only: [:index] do
+          collection do
+            post :import
+          end
+        end
+      
         get 'step_activity', to: 'step_activity#check'
         get 'discipline_activity', to: 'discipline_activity#check'
         get 'list_attendances_by_classroom', to: 'list_attendances_by_classroom#index'

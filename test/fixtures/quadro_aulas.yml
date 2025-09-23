@@ -1,0 +1,21 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  quadro_id: 1
+  dia_semana: 1
+  hora_inicial: MyString
+  hora_final: MyString
+  disciplina: MyString
+  professor: MyString
+  serie: MyString
+  escola: MyString
+
+two:
+  quadro_id: 1
+  dia_semana: 1
+  hora_inicial: MyString
+  hora_final: MyString
+  disciplina: MyString
+  professor: MyString
+  serie: MyString
+  escola: MyString

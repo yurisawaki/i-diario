@@ -1,0 +1,2 @@
+class QuadroAula < ApplicationRecord
+end

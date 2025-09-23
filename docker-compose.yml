@@ -53,17 +53,19 @@ services:
     restart: always
 
   postgres:
-    container_name: idiario-postgres
-    image: postgres:16-alpine
-    volumes:
-      - postgres:/var/lib/postgresql/data
-      - /var/i-diario/pg_hba.conf:/var/lib/postgresql/data/pg_hba.conf
-    environment:
-      POSTGRES_DB: idiario_development
-      POSTGRES_USER: idiario
-      POSTGRES_PASSWORD: idiario
-    ports:
-      - ${DOCKER_POSTGRES_PORT:-5438}:5432
+   container_name: idiario-postgres
+   image: postgres:16-alpine
+   volumes:
+     - postgres:/var/lib/postgresql/data
+     - ./pg_hba.conf:/etc/postgresql/pg_hba.conf
+   environment:
+     POSTGRES_DB: idiario_development
+     POSTGRES_USER: idiario
+     POSTGRES_PASSWORD: idiario
+   ports:
+     - ${DOCKER_POSTGRES_PORT:-5438}:5432
+   command: postgres -c 'hba_file=/etc/postgresql/pg_hba.conf'
+
 
   redis:
     container_name: idiario-redis
